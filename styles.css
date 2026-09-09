@@ -9,7 +9,8 @@
   --text: #ffffff;
   --muted: #b4b4b4;
   --line: rgba(255, 255, 255, 0.08);
-  --font: "Manrope", sans-serif;
+  --font: "Outfit", sans-serif;
+  --display: "Barlow Condensed", sans-serif;
   --max: 1180px;
   --radius: 16px;
   --radius-lg: 24px;
@@ -83,9 +84,11 @@ main,
   gap: 8px;
   border: 0;
   border-radius: 10px;
-  font-family: var(--font);
+  font-family: var(--display);
   font-weight: 800;
-  letter-spacing: 0.01em;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
@@ -99,20 +102,20 @@ main,
 .btn--sm {
   min-height: 40px;
   padding: 0 16px;
-  font-size: 0.84rem;
+  font-size: 0.95rem;
   border-radius: 10px;
 }
 
 .btn--lg {
   min-height: 52px;
   padding: 0 26px;
-  font-size: 0.98rem;
+  font-size: 1.12rem;
 }
 
 .btn--xl {
   min-height: 58px;
   padding: 0 32px;
-  font-size: 1.05rem;
+  font-size: 1.22rem;
   border-radius: 12px;
 }
 
@@ -255,21 +258,28 @@ main,
 }
 
 .hero-banner {
+  position: relative;
   width: min(100%, var(--max));
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
-  gap: 24px;
-  min-height: 460px;
-  padding: clamp(28px, 5vw, 48px) clamp(24px, 4vw, 48px);
+  place-items: center;
+  min-height: 520px;
+  padding: clamp(36px, 6vw, 56px) clamp(24px, 4vw, 48px);
   border-radius: 24px;
+  text-align: center;
   background:
-    linear-gradient(90deg, rgba(8, 8, 8, 0.92) 0%, rgba(8, 8, 8, 0.72) 38%, rgba(8, 8, 8, 0.22) 68%, rgba(8, 8, 8, 0.08) 100%),
-    url("assets/joker-stoker-hero.png") right center / cover no-repeat,
+    linear-gradient(180deg, rgba(8, 8, 8, 0.28) 0%, rgba(8, 8, 8, 0.72) 42%, rgba(8, 8, 8, 0.92) 100%),
+    url("assets/joker-stoker-hero.png") center 30% / cover no-repeat,
     #0c0c0c;
   overflow: hidden;
   box-shadow: inset 0 0 0 1px rgba(255, 92, 0, 0.18);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 36rem);
 }
 
 .hero-copy > * {
@@ -283,10 +293,12 @@ main,
 .hero-copy > :nth-child(5) { animation-delay: 0.36s; }
 
 .offer-kicker {
-  margin: 0 0 10px;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--orange);
 }
@@ -295,32 +307,38 @@ main,
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  line-height: 0.92;
+  align-items: center;
+  gap: 2px;
+  line-height: 0.88;
 }
 
 .offer-orange,
 .offer-white {
+  font-family: var(--display);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  font-style: italic;
   text-transform: uppercase;
 }
 
 .offer-orange {
-  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-size: clamp(3.4rem, 9vw, 6.2rem);
+  letter-spacing: 0.04em;
   color: var(--orange);
-  text-shadow: 0 0 40px rgba(255, 92, 0, 0.45);
+  text-shadow: 0 0 42px rgba(255, 92, 0, 0.5);
 }
 
 .offer-white {
-  font-size: clamp(1.35rem, 3.4vw, 2.3rem);
+  font-size: clamp(1.8rem, 4.4vw, 3rem);
+  letter-spacing: 0.06em;
 }
 
 .hero-support {
-  margin: 16px 0 0;
-  max-width: 28rem;
+  margin: 14px 0 0;
   color: var(--muted);
-  font-size: 1.02rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .hero-support strong {
@@ -334,43 +352,65 @@ main,
 
 .promo-box {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: 20px;
-  max-width: 28rem;
-  padding: 14px 16px;
-  background: rgba(12, 12, 12, 0.78);
-  border: 1px solid rgba(255, 92, 0, 0.42);
-  border-radius: 16px;
-  box-shadow: 0 0 28px rgba(255, 92, 0, 0.12);
-}
-
-.promo-box--wide {
-  max-width: none;
-  margin-top: 28px;
-}
-
-.promo-box-copy {
-  display: flex;
   flex-direction: column;
-  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  width: min(100%, 22rem);
+  padding: 18px 28px 16px;
+  background: rgba(8, 8, 8, 0.78);
+  border: 1px solid rgba(255, 92, 0, 0.55);
+  border-radius: 18px;
+  box-shadow: 0 0 40px rgba(255, 92, 0, 0.22);
 }
 
 .promo-box-label {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  font-family: var(--display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.promo-code {
-  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+.promo-code,
+.code-mark {
+  font-family: var(--display);
   font-weight: 800;
-  letter-spacing: 0.12em;
-  line-height: 1.1;
+  font-style: italic;
   color: var(--orange);
+  text-shadow: 0 0 18px rgba(255, 92, 0, 0.45);
+}
+
+.promo-code {
+  position: relative;
+  display: inline-block;
+  margin: 2px 0 12px;
+  padding: 0 0.06em 12px;
+  font-size: clamp(3rem, 8vw, 4.4rem);
+  line-height: 0.9;
+  letter-spacing: 0.18em;
+}
+
+.promo-code::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 18%;
+  bottom: 2px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--orange);
+  box-shadow: 0 0 16px rgba(255, 92, 0, 0.85);
+}
+
+.code-mark {
+  letter-spacing: 0.1em;
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
 .promo-box-hint {
@@ -385,11 +425,11 @@ main,
 }
 
 .hero-visual {
-  position: relative;
+  position: absolute;
+  top: 22px;
+  right: 22px;
   display: grid;
-  place-items: end;
-  justify-items: end;
-  min-height: 280px;
+  justify-items: center;
 }
 
 .hero-photo {
@@ -429,13 +469,16 @@ main,
 .section-inner {
   width: min(100%, var(--max));
   margin: 0 auto;
+  text-align: center;
 }
 
 .section h2 {
   margin: 0;
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 5vw, 3rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  font-style: italic;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -446,65 +489,60 @@ main,
   font-size: 1.05rem;
 }
 
-.spec {
-  margin-top: 24px;
+.game {
+  margin: 28px auto 0;
   display: grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: 220px 1fr;
   gap: 28px;
   align-items: center;
+  max-width: 640px;
   padding: 18px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: #141414;
-  box-shadow: inset 0 0 0 1px rgba(255, 92, 0, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 92, 0, 0.22);
+  text-align: left;
 }
 
-.spec-art {
+.game-art {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: 16px;
 }
 
-.spec-list {
+.game-kicker {
   margin: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-}
-
-.spec-list > div {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 12px;
-  align-items: baseline;
-  padding: 12px 8px;
-  border-bottom: 1px solid var(--line);
-}
-
-.spec-list > div:nth-last-child(-n + 2) {
-  border-bottom: 0;
-}
-
-.spec-list dt {
-  margin: 0;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--muted);
-}
-
-.spec-list dd {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 800;
-}
-
-.spec-hot {
   color: var(--orange);
 }
 
+.game-copy h3 {
+  margin: 4px 0 10px;
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 0.95;
+}
+
+.game-copy p {
+  margin: 0;
+  max-width: 28rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
 .section-cta {
+  display: flex;
+  justify-content: center;
   margin-top: 28px;
 }
 
@@ -525,19 +563,25 @@ main,
   padding: 22px 20px;
   background: var(--card);
   border-radius: 20px;
+  text-align: left;
 }
 
 .step-num {
-  font-size: 1.5rem;
+  font-family: var(--display);
+  font-size: 1.8rem;
   font-weight: 800;
+  font-style: italic;
   color: var(--orange);
   line-height: 1;
 }
 
 .step-list h3 {
   margin: 0 0 6px;
-  font-size: 1.02rem;
+  font-family: var(--display);
+  font-size: 1.28rem;
   font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -600,40 +644,42 @@ main,
   }
 
   .hero-banner {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     min-height: 0;
-    background:
-      linear-gradient(180deg, rgba(8, 8, 8, 0.2) 0%, rgba(8, 8, 8, 0.55) 42%, rgba(8, 8, 8, 0.92) 100%),
-      url("assets/joker-stoker-hero.png") center 20% / cover no-repeat,
-      #0c0c0c;
+    padding-top: 28px;
   }
 
   .hero-visual {
-    order: -1;
-    min-height: 0;
-    justify-items: start;
+    position: static;
+    margin: 0 auto 8px;
+  }
+
+  .hero-copy {
+    order: 1;
   }
 
   .hero-photo {
-    width: min(34vw, 120px);
+    width: min(28vw, 96px);
   }
 
   .step-list,
-  .spec,
-  .spec-list {
+  .game {
     grid-template-columns: 1fr;
   }
 
-  .spec-art {
-    max-width: 160px;
+  .game {
+    justify-items: center;
+    text-align: center;
   }
 
-  .spec-list > div:nth-last-child(-n + 2) {
-    border-bottom: 1px solid var(--line);
+  .game-art {
+    max-width: 220px;
   }
 
-  .spec-list > div:last-child {
-    border-bottom: 0;
+  .game-copy p {
+    margin-inline: auto;
   }
 
   .menu-toggle {
@@ -668,12 +714,6 @@ main,
   .hero-copy .btn--xl,
   .section-cta .btn {
     width: 100%;
-  }
-
-  .promo-box {
-    flex-direction: column;
-    align-items: stretch;
-    max-width: none;
   }
 }
 
