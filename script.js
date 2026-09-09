@@ -14,8 +14,8 @@
 
   const blobs = [
     { x: 0.18, y: 0.22, r: 0.38, a: 0.18, s: 0.32, p: 0 },
-    { x: 0.82, y: 0.18, r: 0.28, a: 0.1, s: 0.26, p: 1.7 },
-    { x: 0.72, y: 0.78, r: 0.3, a: 0.12, s: 0.4, p: 3.1 },
+    { x: 0.82, y: 0.18, r: 0.28, a: 0.10, s: 0.26, p: 1.7 },
+    { x: 0.72, y: 0.78, r: 0.30, a: 0.12, s: 0.40, p: 3.1 },
   ];
 
   const sparks = Array.from({ length: 36 }, (_, i) => ({
@@ -78,13 +78,16 @@
     sparks.forEach((s) => {
       s.y -= s.sp * 0.0018;
       s.tw += 0.03;
+
       if (s.y < -0.04) {
         s.y = 1.04;
         s.x = Math.random();
       }
+
       const x = s.x * w + Math.sin(s.tw) * 10;
       const y = s.y * h;
       const pulse = 0.25 + (Math.sin(s.tw * 1.6) + 1) * 0.28;
+
       if (s.kind === "coin") {
         coin(x, y, 3.2 + s.z * 2.4, pulse * 0.7);
       } else {
@@ -103,6 +106,7 @@
   }
 
   window.addEventListener("resize", resize);
+
   document.addEventListener("visibilitychange", () => {
     running = !document.hidden;
     if (running && !reduce) {
@@ -112,6 +116,7 @@
   });
 
   resize();
+
   if (reduce) {
     blobs.forEach((b) => {
       blob(b.x * w, b.y * h, Math.min(w, h) * b.r, b.a);
@@ -146,6 +151,7 @@
     const prev = btn.textContent;
     btn.textContent = "Skopiowano";
     btn.classList.add("is-copied");
+
     window.setTimeout(() => {
       btn.textContent = prev;
       btn.classList.remove("is-copied");
